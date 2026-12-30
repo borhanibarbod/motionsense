@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#10181d">
+  <title>MotionSense — Human Activity Recognition</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#lab"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MotionSense<small>Human activity recognition</small></span></a>
+    <nav aria-label="Workspace">
+      <button data-page="lab" class="nav-button" aria-current="page"><span class="nav-icon" aria-hidden="true">◉</span>Activity lab</button>
+      <button data-page="signals" class="nav-button"><span class="nav-icon" aria-hidden="true">∿</span>Signals</button>
+      <button data-page="models" class="nav-button"><span class="nav-icon" aria-hidden="true">◫</span>Models</button>
+      <button data-page="evaluation" class="nav-button"><span class="nav-icon" aria-hidden="true">▦</span>Evaluation</button>
+      <button data-page="features" class="nav-button"><span class="nav-icon" aria-hidden="true">⌁</span>Feature analysis</button>
+      <button data-page="experiments" class="nav-button"><span class="nav-icon" aria-hidden="true">≡</span>Experiments</button>
+    </nav>
+    <div class="rail-bottom"><a href="/docs" target="_blank" rel="noopener">API reference</a><div class="rail-meta">UCI HAR · 50 Hz<br>Local inference workbench</div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="crumb">Activity lab</strong></div>
+      <div class="top-actions"><span id="health" class="health" role="status"><i></i> Connecting</span><button id="theme" class="glass-control" aria-label="Switch to light theme"><span aria-hidden="true">☀</span><span class="theme-text">Light</span></button></div>
+    </header>
+    <main id="workspace" tabindex="-1">
+      <div id="content"><div class="initial"><p>Connecting to the local inference service…</p></div></div>
+    </main>
+    <footer><span>MotionSense · UCI HAR, CC BY 4.0</span><a href="https://doi.org/10.24432/C54S4K" target="_blank" rel="noopener">Dataset source</a></footer>
+  </div>
+</div>
+</body>
+</html>

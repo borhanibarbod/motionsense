@@ -1,0 +1,5 @@
+-r requirements-dev.txt
+onnx==1.24.0
+skl2onnx==1.21.0
+psutil==7.2.2
+mlflow==3.19.0

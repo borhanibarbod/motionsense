@@ -1,0 +1,69 @@
+{
+  "protocol": {
+    "threads": 1,
+    "single_window_warmup": 20,
+    "timed_training_windows": 200,
+    "repeats": 3,
+    "full_parity_train_windows": 7352,
+    "full_parity_test_windows": 2947,
+    "precision": "float32 ONNX input; float64 sklearn input; conversion excluded from timing",
+    "memory": "process RSS snapshots, not peak or isolated model RAM"
+  },
+  "versions": {
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "skl2onnx": "1.21.0"
+  },
+  "models": {
+    "poly_c01": {
+      "export_method": "explicit polynomial kernel and OvR margin argmax",
+      "train_mismatch": 0,
+      "test_mismatch": 0,
+      "onnx_sha256": "9554025574db8b8acf94cf41daf2d490ab114769e64962690bc1e65cff9ce588",
+      "onnx_bytes": 3716791,
+      "joblib_bytes": 6556267,
+      "sklearn": {
+        "p50_ms": 1.0300375000000002,
+        "p95_ms": 3.3270309999999994,
+        "measurements": 600,
+        "rss_initial_bytes": 142364672,
+        "rss_loaded_bytes": 283848704,
+        "rss_after_bytes": 285089792
+      },
+      "onnx": {
+        "p50_ms": 0.0814475,
+        "p95_ms": 0.27353409999999995,
+        "measurements": 600,
+        "rss_initial_bytes": 142368768,
+        "rss_loaded_bytes": 256131072,
+        "rss_after_bytes": 330719232
+      },
+      "joblib_sha256": "59d73218e960200b108587c12d762e01f548f2f52dd4a7494e9f521928491b86"
+    },
+    "rbf_pca95": {
+      "export_method": "skl2onnx fitted pipeline",
+      "train_mismatch": 0,
+      "test_mismatch": 0,
+      "onnx_sha256": "072bed3eaaa9e729427dce67898274eba240e49f8ecf4d7a9daccf190c028775",
+      "onnx_bytes": 1213484,
+      "joblib_bytes": 1932905,
+      "sklearn": {
+        "p50_ms": 0.5694855000000001,
+        "p95_ms": 1.703557399999998,
+        "measurements": 600,
+        "rss_initial_bytes": 142286848,
+        "rss_loaded_bytes": 278220800,
+        "rss_after_bytes": 280952832
+      },
+      "onnx": {
+        "p50_ms": 0.30193400000000004,
+        "p95_ms": 1.5939366999999978,
+        "measurements": 600,
+        "rss_initial_bytes": 142475264,
+        "rss_loaded_bytes": 253886464,
+        "rss_after_bytes": 303968256
+      },
+      "joblib_sha256": "45b9f6fdba1ed3c666117a7428b20239cc9de639621221cb5bef12b02b1ac585"
+    }
+  }
+}

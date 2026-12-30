@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/
+.pytest_cache/
+mlruns/
+
+.tracking/
+
+frontend/node_modules/
+
+browser-results/

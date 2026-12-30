@@ -1,0 +1,15 @@
+.git
+.venv
+data
+**/__pycache__
+*.pyc
+
+.tracking
+
+frontend/node_modules
+
+browser-results
+frontend
+docs
+tests
+scripts

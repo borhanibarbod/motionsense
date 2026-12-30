@@ -1,0 +1,54 @@
+name: Test MotionSense
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and test frontend
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+      - name: Verify committed browser bundle
+        run: git diff --exit-code -- motionsense/static
+      - name: Install runtime and browser test dependencies
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -c constraints-runtime.txt -r requirements-browser.txt
+          .venv/bin/python -m pip check
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Test data, models and API
+        run: |
+          .venv/bin/python -m unittest discover -s tests -v
+          .venv/bin/python scripts/verify_evidence.py
+      - name: Test browser interactions
+        run: .venv/bin/python scripts/verify_browser.py --no-screenshots
+      - name: Build inference container
+        run: docker compose build
+      - name: Container smoke test
+        run: |
+          docker compose up -d --wait
+          curl --fail --silent http://127.0.0.1:8080/health
+          curl --fail --silent http://127.0.0.1:8080/ > /dev/null
+          curl --fail --silent http://127.0.0.1:8080/pca > /dev/null
+      - name: Stop container
+        if: always()
+        run: docker compose down --volumes
