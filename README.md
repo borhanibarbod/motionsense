@@ -13,14 +13,25 @@ docker compose up --build -d
 Open **http://localhost:8080**. The service binds to loopback only; stop it
 when finished with `docker compose down`.
 
-Alternatively, with Python 3.12:
+Alternatively, run directly with Python 3.12 from the repository root (Docker is not required). Use the virtual environment's interpreter so dependencies are not installed into the system Python.
+
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -c constraints-runtime.txt -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn motionsense.api:app --host 127.0.0.1 --port 8080
+```
+
+**Linux/macOS**
 
 ```bash
-python -m venv .venv
-# Activate the virtual environment.
-python -m pip install -c constraints-runtime.txt -r requirements.txt
-python -m uvicorn motionsense.api:app --host 127.0.0.1 --port 8080
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -c constraints-runtime.txt -r requirements.txt
+.venv/bin/python -m uvicorn motionsense.api:app --host 127.0.0.1 --port 8080
 ```
+
+Open **http://localhost:8080** and press `Ctrl+C` in the terminal to stop the local server.
 
 The workbench includes activity illustrations, real recorded signal replay,
 model comparison, class and subject evaluation, PCA analysis and experiment
